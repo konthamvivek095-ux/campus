@@ -1,22 +1,23 @@
 package com.campus.todoapp.util;
 
-import org.springframework.stereotype.Component;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
 import com.campus.todoapp.model.Todo;
 import com.campus.todoapp.repository.TodoRepository;
 
 @Component
 @RequiredArgsConstructor
-public class DataInitializer {
+public class DataInitializer implements CommandLineRunner {
 
-    private final TodoRepository repository;
+    private final TodoRepository todoRepository;
 
-    @PostConstruct
-    public void loadData() {
-        if (repository.count() == 0) {
-            repository.save(new Todo(null, "Learn Spring Boot", "Complete REST API", false));
-        }
+    @Override
+    public void run(String... args) throws Exception {
+
+        todoRepository.save(new Todo(null,"Learn Spring Boot","Finish CRUD APIs","PENDING"));
+        todoRepository.save(new Todo(null,"Build React Frontend","Connect with Backend","IN_PROGRESS"));
+        todoRepository.save(new Todo(null,"Submit Project","Upload to GitHub","COMPLETED"));
     }
 }
-
